@@ -1,7 +1,7 @@
-package com.example.micomposito
+package com.example.micomposito.ui.main
 
 import androidx.compose.foundation.text.input.TextFieldState
-import com.example.micomposito.domain.Pirata
+import com.example.micomposito.domain.model.Pirata
 
 data class MainState(
 

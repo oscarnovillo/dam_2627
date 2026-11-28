@@ -1,6 +1,6 @@
-package com.example.micomposito.UseCase
+package com.example.micomposito.domain.usecases
 
-import com.example.micomposito.domain.Pirata
+import com.example.micomposito.domain.model.Pirata
 import jakarta.inject.Inject
 
 class BorrarPirataUseCase @Inject constructor() {

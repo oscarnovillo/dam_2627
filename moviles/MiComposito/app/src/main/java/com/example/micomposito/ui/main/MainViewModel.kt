@@ -1,11 +1,10 @@
-package com.example.micomposito
+package com.example.micomposito.ui.main
 
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.micomposito.UseCase.BorrarPirataUseCase
-import com.example.micomposito.domain.Pirata
+import com.example.micomposito.domain.usecases.BorrarPirataUseCase
+import com.example.micomposito.domain.model.Pirata
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

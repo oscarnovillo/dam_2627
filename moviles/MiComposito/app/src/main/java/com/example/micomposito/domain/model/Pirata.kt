@@ -1,4 +1,4 @@
-package com.example.micomposito.domain
+package com.example.micomposito.domain.model
 
 data class Pirata(
     val nombre: String,
