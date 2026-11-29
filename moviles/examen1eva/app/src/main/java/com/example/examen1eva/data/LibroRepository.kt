@@ -10,9 +10,10 @@ class LibroRepository {
         .orEmpty().toList()
 
     fun addLibroToPersona(libro: Libro, persona: Persona) {
+        BaseDeDatos.nextIdLibro++
 
         BaseDeDatos.personas.replaceAll {
-            if (it.id == persona.id) it.copy(libros = it.libros + libro) else it
+            if (it.id == persona.id) it.copy(libros = it.libros + libro.copy(id = BaseDeDatos.nextIdLibro)) else it
         }
 
     }

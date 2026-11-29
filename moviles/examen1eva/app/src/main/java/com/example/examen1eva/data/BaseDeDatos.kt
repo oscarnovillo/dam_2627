@@ -5,6 +5,8 @@ import com.example.examen1eva.domain.modelo.Persona
 
 object BaseDeDatos {
 
+    var nextIdLibro = 8
+
     var personas =mutableListOf(
         Persona(
             id = 1,

@@ -72,7 +72,9 @@ class MainViewModel(
             _state.update { _state.value.copy(mensaje = "No se puede añadir un libro sin seleccionar una persona") }
         } else {
             addLibroToPersonaUseCase.invoke(libro, persona)
-            _state.update { _state.value.copy(libroNuevo = Libro(), libros = cargarLibrosUseCase.cargarLibros(persona.id)) }
+            _state.update { _state.value.copy(libroNuevo = Libro(),
+                personas= cargarPersonasUseCase.cargarPersonas(),
+                libros = cargarLibrosUseCase.cargarLibros(persona.id),) }
         }
 
     }
@@ -91,7 +93,9 @@ class MainViewModel(
      fun onBorrarLibro(libro: Libro,persona: Persona?) {
          if (persona != null) {
              borrarLibroUserCase.invoke(libro.id, persona.id)
-             _state.update { _state.value.copy(libroNuevo = Libro(), libros = cargarLibrosUseCase.cargarLibros(persona.id)) }
+             _state.update { _state.value.copy(libroNuevo = Libro(),
+                 personas= cargarPersonasUseCase.cargarPersonas(),
+                 libros = cargarLibrosUseCase.cargarLibros(persona.id),) }
          } else {
              _state.update { _state.value.copy(mensaje = "No se puede borrar un libro sin seleccionar una persona") }
          }
