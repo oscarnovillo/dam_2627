@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/itemLibro"
+    android:layout_width="match_parent"
+    android:layout_height="84dp"
+    android:layout_marginBottom="6dp"
+    android:padding="8dp"
+    >
+
+    <ImageView
+        android:id="@+id/ivLibro"
+        android:layout_width="54dp"
+        android:layout_height="66dp"
+        android:src="@drawable/outline_book_2_24"
+        android:scaleType="centerInside"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+    <TextView
+        android:id="@+id/tvTituloLibro"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="El nombre del viento"
+        android:textStyle="bold"
+        android:textSize="15sp"
+        android:textColor="@color/design_default_color_primary"
+        android:layout_marginStart="10dp"
+        app:layout_constraintStart_toEndOf="@id/ivLibro"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnBorrarLibro"/>
+
+    <TextView
+        android:id="@+id/tvAutorLibro"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Patrick Rothfuss"
+        android:textSize="13sp"
+        android:textColor="@color/design_default_color_secondary"
+        app:layout_constraintStart_toStartOf="@id/tvTituloLibro"
+        app:layout_constraintTop_toBottomOf="@id/tvTituloLibro"
+        app:layout_constraintEnd_toEndOf="@id/tvTituloLibro"/>
+
+    <CheckBox
+        android:id="@+id/cbLeidoLibro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Leído"
+        android:textSize="12sp"
+        android:textColor="@color/design_default_color_on_primary"
+        android:buttonTint="@color/design_default_color_primary"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="@id/tvTituloLibro"
+        app:layout_constraintTop_toBottomOf="@id/tvAutorLibro"/>
+
+    <TextView
+        android:id="@+id/tvEstadoLectura"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Leído"
+        android:textSize="11sp"
+        android:gravity="center"
+        android:textColor="@color/design_default_color_primary"
+        android:visibility="visible"
+        app:layout_constraintStart_toStartOf="@id/tvTituloLibro"
+        app:layout_constraintTop_toBottomOf="@id/tvAutorLibro"/>
+
+    <TextView
+        android:id="@+id/tvGenero"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Fantasía"
+        android:gravity="center"
+        android:textSize="11sp"
+        android:textColor="@color/design_default_color_primary"
+        android:layout_marginStart="8dp"
+        app:layout_constraintStart_toEndOf="@id/tvEstadoLectura"
+        app:layout_constraintTop_toTopOf="@id/tvEstadoLectura"/>
+    <ImageButton
+        android:id="@+id/btnCheckLibro"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:src="@drawable/baseline_check_circle_24"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Leido libro"
+        android:visibility="visible"
+        app:tint="@color/design_default_color_primary"
+        app:layout_constraintEnd_toStartOf="@id/btnBorrarLibro"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        />
+
+    <ImageButton
+        android:id="@+id/btnBorrarLibro"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:src="@drawable/outline_delete_24"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Borrar libro"
+        android:visibility="visible"
+        app:tint="@color/design_default_color_error"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnCheckLibro"/>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

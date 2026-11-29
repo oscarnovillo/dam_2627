@@ -156,7 +156,7 @@ fun MainPantallaContent(
             ) {
                 // Imagen del personaje
                 AsyncImage(
-                    model ="",
+                    model ="https://picsum.photos/200" ,
                     contentDescription = "name",
                     modifier = Modifier
                         .size(Dimens.minButtonWidth)

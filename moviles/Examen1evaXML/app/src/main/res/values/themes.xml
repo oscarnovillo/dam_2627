@@ -1,9 +1,28 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Examen1evaXML" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.MiBiblioteca"
+        parent="Theme.Material3.Light.NoActionBar">
+
+        <item name="colorPrimary">@color/purple_primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/purple_container</item>
+
+        <item name="colorSecondary">@color/purple_secondary</item>
+
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+
+        <item name="android:colorBackground">@color/background</item>
+
+        <item name="colorError">@color/error</item>
+
+        <item name="android:statusBarColor">@color/purple_dark</item>
+        <item name="android:navigationBarColor">@color/background</item>
+
+        <item name="android:windowLightStatusBar">false</item>
+
+
     </style>
 
-    <style name="Theme.Examen1evaXML" parent="Base.Theme.Examen1evaXML" />
 </resources>

@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+
+    <color name="purple_primary">#5128C7</color>
+    <color name="purple_dark">#39208F</color>
+    <color name="purple_container">#E9DEFF</color>
+    <color name="purple_secondary">#8064C9</color>
+
+    <color name="background">#FAF9FF</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F1EDFA</color>
+
+    <color name="on_primary">#FFFFFF</color>
+    <color name="on_surface">#211B3B</color>
+
+    <color name="outline">#DDD5F0</color>
+
+    <color name="success">#269B64</color>
+    <color name="error">#D92D50</color>
+    <color name="warning">#D98B20</color>
+    <color name="adventure">#3868C8</color>
+
 </resources>

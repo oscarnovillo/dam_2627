@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/itemPersona"
+    android:layout_width="112dp"
+    android:layout_height="match_parent"
+    android:layout_marginEnd="8dp"
+    android:padding="6dp"
+    >
+
+    <TextView
+        android:id="@+id/tvIniciales"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:gravity="center"
+        android:text="LA"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/design_default_color_on_primary"
+        android:background="@drawable/baseline_circle_24"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <ImageView
+        android:id="@+id/ivMuchosLibros"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:src="@drawable/outline_library_books_24"
+        android:contentDescription="Más de tres libros"
+        android:visibility="gone"
+        app:tint="@color/design_default_color_error"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <TextView
+        android:id="@+id/tvNombre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Lucía"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="@color/design_default_color_on_surface"
+        app:layout_constraintTop_toBottomOf="@id/tvIniciales"/>
+
+    <TextView
+        android:id="@+id/tvNumeroLibros"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="3 libros"
+        android:textSize="12sp"
+        android:textColor="@color/design_default_color_primary"
+        app:layout_constraintTop_toBottomOf="@id/tvNombre"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
