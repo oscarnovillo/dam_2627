@@ -95,7 +95,7 @@ fun MainPantalla(modifier: Modifier = Modifier,
         }
     }
 
-    MainPantallaContent(
+    Responsivisismo(
         state = state,
         snackbarHostState = snackbarHostState,
         onChangePirata = viewModel::onChangePirata, onAddPirata = viewModel::onAddPirata,
@@ -107,11 +107,56 @@ fun MainPantalla(modifier: Modifier = Modifier,
             }
         },
     )
+
+
 }
 
+@Composable
+fun Responsivisismo(
+    modifier: Modifier = Modifier,
+    state: MainState,
+    snackbarHostState : SnackbarHostState,
+    onChangePirata: (Pirata) -> Unit,
+    onAddPirata: () -> Unit,
+    onBorrarPirata : (Pirata) -> Unit,
+    onShowError : (String) -> Unit,
+
+   ) {
+
+    when (currentDeviceConfiguration()) {
+        DeviceConfiguration.MOBILE_PORTRAIT -> {
+            MainPantallaContentPortrait(
+                state = state,
+                snackbarHostState = snackbarHostState,
+                onChangePirata = onChangePirata,
+                onAddPirata = onAddPirata,
+                modifier = modifier,
+                onBorrarPirata = onBorrarPirata,
+                onShowError = onShowError,
+            )
+        }
+        DeviceConfiguration.MOBILE_LANDSCAPE -> {
+            MainPantallaContentLandscape(
+                state = state,
+                snackbarHostState = snackbarHostState,
+                onChangePirata = onChangePirata,
+                onAddPirata = onAddPirata,
+                modifier = modifier,
+                onBorrarPirata = onBorrarPirata,
+                onShowError = onShowError,
+            )
+        }
+        DeviceConfiguration.TABLET_PORTRAIT,
+        DeviceConfiguration.TABLET_LANDSCAPE,
+        DeviceConfiguration.DESKTOP -> {
+            // Diseño expandido de varias columnas
+        }
+    }
+    
+}
 
 @Composable
-fun MainPantallaContent(
+fun MainPantallaContentLandscape(
     modifier: Modifier = Modifier,
     state: MainState,
     snackbarHostState : SnackbarHostState,
@@ -122,19 +167,53 @@ fun MainPantallaContent(
 
     ) {
 
-    when (currentDeviceConfiguration()) {
-        DeviceConfiguration.MOBILE_PORTRAIT -> {
-            // Diseño vertical para móvil
-        }
-        DeviceConfiguration.MOBILE_LANDSCAPE -> {
-            // Diseño horizontal compacto
-        }
-        DeviceConfiguration.TABLET_PORTRAIT,
-        DeviceConfiguration.TABLET_LANDSCAPE,
-        DeviceConfiguration.DESKTOP -> {
-            // Diseño expandido de varias columnas
+
+
+    Scaffold(
+        snackbarHost = {
+            SnackbarHost(hostState = snackbarHostState)
+        },
+
+
+        modifier = Modifier.fillMaxSize()) { innerPadding ->
+
+        Column {
+
+            Column(modifier = Modifier.padding(innerPadding)) {
+                Cabecera(
+                    state = state,
+                    onAddPirata = onAddPirata,
+                    onChangePirata = onChangePirata,
+                    modifier = Modifier.weight(0.15F)
+                )
+                ListadoPiratas(state, onBorrarPirata)
+
+                FilaDeMierda(
+                    colorTexto = Color.Yellow,
+                    modifier = Modifier
+                        .weight(0.2F)
+                        .background(Color.Black)
+                )
+
+            }
         }
     }
+
+
+}
+
+@Composable
+fun MainPantallaContentPortrait(
+    modifier: Modifier = Modifier,
+    state: MainState,
+    snackbarHostState : SnackbarHostState,
+    onChangePirata: (Pirata) -> Unit,
+    onAddPirata: () -> Unit,
+    onBorrarPirata : (Pirata) -> Unit,
+    onShowError : (String) -> Unit,
+
+    ) {
+
 
 
     Scaffold(
@@ -167,7 +246,6 @@ fun MainPantallaContent(
                 Text(stringResource(R.string.hola))
             }
             Column(modifier = Modifier.padding(innerPadding)) {
-
                 Cabecera(
                     state = state,
                     onAddPirata = onAddPirata,
@@ -189,6 +267,8 @@ fun MainPantallaContent(
 
 
 }
+
+
 
 @Composable
 private fun Cabecera(
@@ -317,37 +397,18 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     )
 }
 
-@Preview(showBackground = true, device = "spec:parent=medium_phone,orientation=portrait",
-    showSystemUi = true, name = "loading"
-)
-@Composable
-fun GreetingPreview() {
-    MiCompositoTheme {
-        MainPantallaContent(
-            state = MainState(
-                loading = true,
-                textStatePirata = TextFieldState("mierda"),
-                pirata = Pirata("Zoro", "Ronoroa")
-            ),
-            onChangePirata = { },
-            onBorrarPirata = {},
-            onAddPirata = { },
-            onShowError = {},
-            snackbarHostState = SnackbarHostState(),
-
-        )
-    }
-
-}
 
 
 @Preview(showBackground = true, device = "spec:parent=medium_phone,orientation=portrait",
     showSystemUi = true, name = "not loading"
 )
+@Preview(showBackground = true, device = "spec:parent=medium_phone,orientation=landscape",
+    showSystemUi = true, name ="landscape"
+)
 @Composable
 fun GreetingPreviewNotLoading() {
     MiCompositoTheme {
-        MainPantallaContent(
+        Responsivisismo(
             state = MainState(
                 texto = "uno",
                 loading = false,
