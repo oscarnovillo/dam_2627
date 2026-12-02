@@ -22,10 +22,20 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "BASE_URL", "\"https://hp-api.onrender.com/api/\"")
+            buildConfigField("String", "JSON_PLACEHOLDER_URL", "\"https://jsonplaceholder.typicode.com/\"")
+            buildConfigField("String", "EVENTSAPI_URL", "\"http://192.168.1.7:8080\"")
+        }
         release {
-            optimization {
-                enable = false
-            }
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            buildConfigField("String", "BASE_URL", "\"https://hp-api.onrender.com/api/\"")
+            buildConfigField("String", "JSON_PLACEHOLDER_URL", "\"https://jsonplaceholder.typicode.com/\"")
+            buildConfigField("String", "EVENTSAPI_URL", "\"http://192.168.1.7:8080\"")
         }
     }
     compileOptions {
@@ -34,6 +44,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -55,6 +66,15 @@ dependencies {
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
 
+    // Retrofit
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.gson)
+    implementation(libs.okhttp)
+    implementation(libs.okhttp.logging.interceptor)
+
+    // DataStore
+    implementation(libs.androidx.datastore.core)
+    implementation(libs.androidx.datastore.preferences)
 
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
