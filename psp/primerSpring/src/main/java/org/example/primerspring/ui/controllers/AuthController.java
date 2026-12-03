@@ -11,6 +11,7 @@ import org.example.primerspring.data.modelo.UserEntity;
 import org.example.primerspring.domain.modelo.Usuario;
 import org.example.primerspring.ui.dto.*;
 import org.example.primerspring.ui.service.AuthService;
+import org.example.primerspring.ui.service.EmailService;
 import org.example.primerspring.ui.service.TotpService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,15 +31,17 @@ public class AuthController {
     private final TotpService totpService;
     private final UserRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
+    private final EmailService emailService;
 
 
    private final UsuarioMapper userMapper;
 
-    public AuthController(AuthService authService, TotpService totpService, UserRepository usuarioRepository, PasswordEncoder passwordEncoder, UsuarioMapper userMapper) {
+    public AuthController(AuthService authService, TotpService totpService, UserRepository usuarioRepository, PasswordEncoder passwordEncoder, EmailService emailService, UsuarioMapper userMapper) {
         this.authService = authService;
         this.totpService = totpService;
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
+        this.emailService = emailService;
         this.userMapper = userMapper;
     }
 
@@ -55,8 +58,8 @@ public class AuthController {
                 "id", usuario.get().id(),
                 "username", usuario.get().username(),
                 "email", usuario.get().email(),
-                "nombre", usuario.get().nombre(),
-                "rol", usuario.get().rol()
+                "nombre", usuario.get().nombre()
+                //"rol", usuario.get().rol()
             ));
             return ResponseEntity.ok(response);
         }
@@ -74,6 +77,8 @@ public class AuthController {
 
         // Hashear la contraseña antes de guardar
         String hashedPassword = passwordEncoder.encode(request.password());
+        String codigoActivacion = UUID.randomUUID().toString();
+
 
         Usuario nuevoUsuario = new Usuario(
             null,
@@ -81,11 +86,15 @@ public class AuthController {
             hashedPassword,
             request.email(),
             request.nombre(),
-            "USER"
+            "USER",
+                codigoActivacion,
+                false
         );
 
         // Generar código de activación aleatorio
-        String codigoActivacion = UUID.randomUUID().toString();
+
+        emailService.enviarEmailActivacion("ppepe@ll.com","juan",codigoActivacion);
+
 
         Usuario usuarioGuardado = userMapper.toModel(usuarioRepository.save(userMapper.toEntity(nuevoUsuario)));
 

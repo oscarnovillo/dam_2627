@@ -28,6 +28,9 @@ public class UserEntity {
     private String email;
     private String nombre;
 
+    private String codigoActivacion;
+    private Boolean activado;
+
     private Boolean twoFactorEnabled;
     private String twoFactorSecret;
     @ManyToMany(fetch = FetchType.LAZY)

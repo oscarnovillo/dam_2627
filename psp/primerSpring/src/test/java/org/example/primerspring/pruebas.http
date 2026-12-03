@@ -1,0 +1,35 @@
+GET http://localhost:8080/rest/cosas
+
+
+###
+@id = 20
+
+GET http://localhost:8080/rest/cosas/{{id}}
+
+###
+
+POST http://localhost:8080/rest/cosas
+Content-Type: application/json
+
+{
+
+  "userId" :  1,
+  "nombre" :  "ibuprofeno",
+  "descripcion" : "pa la cabeza"
+}
+
+###
+PUT http://localhost:8080/rest/cosas?id=2
+Content-Type: application/json
+
+{
+  "id" : 1,
+  "userId" :  1,
+  "nombre" :  "ibuprofeno",
+  "descripcion" : "pa la cabeza"
+}
+
+###
+DELETE http://localhost:8080/rest/cosas?id=1
+
+###
