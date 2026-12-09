@@ -21,6 +21,8 @@ public interface UserRepository extends ListCrudRepository<UserEntity, Long> {
     @EntityGraph(attributePaths = {"roles"})
     Optional<UserEntity> findByName(String name);
 
+    Optional<UserEntity> findByCodigoActivacion(String codigo);
+
     boolean existsByName(String name);
 
     @EntityGraph(attributePaths = {"roles"})
