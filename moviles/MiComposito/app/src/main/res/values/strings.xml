@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">MiComposito</string>
     <string name="hola">hola Mundo</string>
+    <string name="hello">Hello %1$s!</string>
+    <string name="tuputamadre2_el_regreo">TuPutaMadre2, el regreo</string>
 
 </resources>

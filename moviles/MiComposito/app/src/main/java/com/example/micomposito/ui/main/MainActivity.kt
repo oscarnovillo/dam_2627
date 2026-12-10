@@ -279,7 +279,10 @@ fun FilaDeMierda(text : String = "Android",colorTexto : Color,modifier: Modifier
         Row(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.weight(5F)
+
+            modifier = Modifier
+                .weight(5F)
+                .padding(Dimens.paddingSmall)
         )
         {
             Greeting(
@@ -299,7 +302,7 @@ fun FilaDeMierda(text : String = "Android",colorTexto : Color,modifier: Modifier
 
                 )
                 Greeting(
-                    name = "TuPutaMadre2, el regreo",
+                    name = stringResource(R.string.tuputamadre2_el_regreo),
 
                     )
             }
@@ -311,7 +314,7 @@ fun FilaDeMierda(text : String = "Android",colorTexto : Color,modifier: Modifier
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     Text(
-        text = "Hello $name!",
+        text = stringResource(R.string.hello, name),
         style= MaterialTheme.typography.bodyMedium,
         modifier = modifier
     )

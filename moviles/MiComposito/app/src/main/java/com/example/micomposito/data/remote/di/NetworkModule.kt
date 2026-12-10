@@ -79,7 +79,7 @@ object NetworkModule {
     @Named(DataConstantes.JSON_PLACEHOLDER_API)
     fun provideRetrofitJsonPlaceHolder(okHttpClient: OkHttpClient): Retrofit {
         return Retrofit.Builder()
-            .baseUrl(BuildConfig.JSON_PLACEHOLDER_URL)
+            .baseUrl("http://melocogjoto.com/rest")
             .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
@@ -117,6 +117,8 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideJsonPlaceholderApiService(@Named(DataConstantes.JSON_PLACEHOLDER_API) retrofit: Retrofit): JsonPlaceholderApi {
+
+
         return retrofit.create(JsonPlaceholderApi::class.java)
     }
 
