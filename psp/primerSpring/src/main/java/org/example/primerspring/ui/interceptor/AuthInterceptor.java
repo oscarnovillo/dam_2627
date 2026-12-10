@@ -36,18 +36,19 @@ public class AuthInterceptor implements HandlerInterceptor {
         request.setAttribute("rol","admin");
 
         // Verificar si el endpoint está en /api/
-        String path = request.getRequestURI();
-        if (!path.startsWith("/api/")) {
-            return true;
-        }
+//        String path = request.getRequestURI();
+//        if (!path.startsWith("/api/")) {
+//            return true;
+//        }
 
         // Excluir endpoints públicos
-        if (path.startsWith("/api/auth/login") ||
-            path.startsWith("/api/auth/register") ||
-            path.startsWith("/api/auth/activar") ||
-            path.startsWith("/api/auth/session")) {
-            return true;
-        }
+//        if (path.startsWith("/api/auth/login") ||
+//            path.startsWith("/api/auth/register") ||
+//            path.startsWith("/api/auth/activar") ||
+//            path.startsWith("/api/auth/session")) {
+//            return true;
+//        }
+
 
         RequiresAuth requiresAuth = handlerMethod.getMethodAnnotation(RequiresAuth.class);
         String httpMethod = request.getMethod();
@@ -68,7 +69,7 @@ public class AuthInterceptor implements HandlerInterceptor {
         }
 
         // Reglas automáticas por método HTTP
-        switch (httpMethod) {
+      /*  switch (httpMethod) {
             case "GET":
                 // GET requiere USER (cualquier usuario autenticado)
                 if (!authService.isAuthenticated(request.getSession())) {
@@ -94,9 +95,15 @@ public class AuthInterceptor implements HandlerInterceptor {
                 // Otros métodos HTTP (OPTIONS, HEAD, etc.) pasan sin verificación
                 break;
         }
+*/
 
+//        if (!authService.isAuthenticated(request.getSession())) {
+//            sendJsonError(response, HttpStatus.UNAUTHORIZED, "Debe iniciar sesión");
+//            return false;
+//        }
         return true;
     }
+
 
     private void sendJsonError(HttpServletResponse response, HttpStatus status, String message) throws Exception {
         response.setStatus(status.value());

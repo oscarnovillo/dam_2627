@@ -18,10 +18,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
+import java.security.SecureRandom;
+import java.util.*;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -79,6 +77,10 @@ public class AuthController {
         String hashedPassword = passwordEncoder.encode(request.password());
         String codigoActivacion = UUID.randomUUID().toString();
 
+        SecureRandom sr =  new SecureRandom();
+        byte [] secure = new byte[16];
+        sr.nextBytes(secure);
+        String codigoActivacionSecure = new String(Base64.getUrlEncoder().encode(secure));
 
         Usuario nuevoUsuario = new Usuario(
             null,
@@ -87,13 +89,13 @@ public class AuthController {
             request.email(),
             request.nombre(),
             "USER",
-                codigoActivacion,
+                codigoActivacionSecure,
                 false
         );
 
         // Generar código de activación aleatorio
 
-        emailService.enviarEmailActivacion("ppepe@ll.com","juan",codigoActivacion);
+        emailService.enviarEmailActivacion(nuevoUsuario.email(), nuevoUsuario.nombre(), nuevoUsuario.codigoActivacion());
 
 
         Usuario usuarioGuardado = userMapper.toModel(usuarioRepository.save(userMapper.toEntity(nuevoUsuario)));

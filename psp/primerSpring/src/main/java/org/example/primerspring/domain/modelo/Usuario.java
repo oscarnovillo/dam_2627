@@ -1,5 +1,8 @@
 package org.example.primerspring.domain.modelo;
 
+import lombok.With;
+
+@With
 public record Usuario(
     Long id,
     String username,
