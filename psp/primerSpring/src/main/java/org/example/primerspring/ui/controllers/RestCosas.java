@@ -5,6 +5,7 @@ import org.example.primerspring.data.CosaRepository;
 import org.example.primerspring.domain.modelo.Cosa;
 import org.example.primerspring.domain.usecases.CosaServicios;
 import org.example.primerspring.domain.usecases.cosa.AddCosaUseCase;
+import org.example.primerspring.ui.interceptor.RequiresAuth;
 import org.example.primerspring.ui.modelo.CosaPostDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +15,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/rest/cosas")
+@RequiresAuth
 public class RestCosas {
 
     private final CosaRepository cosaRepository;
@@ -26,11 +28,14 @@ public class RestCosas {
         this.addCosaUseCase = addCosaUseCase;
     }
 
+
     @GetMapping
     public List<Cosa> listCosas(HttpSession session) {
+
         return cosaRepository.findAll();
 
     }
+
 
     @GetMapping("/{id}")
     public ResponseEntity<Cosa> listCosas(@PathVariable int id, HttpSession session) {

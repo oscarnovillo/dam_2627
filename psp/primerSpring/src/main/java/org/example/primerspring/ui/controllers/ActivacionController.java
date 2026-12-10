@@ -30,16 +30,16 @@ public class ActivacionController {
 
         var optUser = userRepository.findByCodigoActivacion(codigo);
 
-        if (optUser.isEmpty())
+        if (optUser.isEmpty()) {
+            model.addAttribute("error", "no seas listillo");
             return "error";
-
-        var usuario = usuarioMapper.toModel(optUser.get());
-       // usuario.activado = true;
+        }
+        var usuario = usuarioMapper.toModel(optUser.get()).withActivado(true);
 
         userRepository.save(usuarioMapper.toEntity(usuario));
 
 
-        model.addAttribute("codigo", codigo);
+        model.addAttribute("codigo", "usuario activado");
         return "activacion";
 
     }

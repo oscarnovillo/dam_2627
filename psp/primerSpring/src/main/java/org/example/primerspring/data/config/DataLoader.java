@@ -33,8 +33,20 @@ public class DataLoader {
                         .nombre("Administrador")
                         .email("admin@example.com")
                         .twoFactorEnabled(false)
+                        .activado(true)
                         .roles(new HashSet<>(Set.of(admin, user)))
                         .build());
+
+                repo.save(UserEntity.builder()
+                        .name("oscar")
+                        .password(encoder.encode("oscar"))
+                        .nombre("Administrador")
+                        .email("admin@example.com")
+                        .twoFactorEnabled(false)
+                        .activado(true)
+                        .roles(new HashSet<>(Set.of(admin, user)))
+                        .build());
+
             }
         };
     }
