@@ -1,6 +1,6 @@
 package com.example.primeraapp.data.remote.api
 
-import com.example.micomposito.domain.model.Post
+import com.example.micomposito.data.modelo.Post
 import com.example.primeraapp.data.commons.DataConstantes
 import com.example.micomposito.domain.model.harryPotterModels.CharacterDTO
 import retrofit2.Response

@@ -2,6 +2,9 @@ package com.example.micomposito.data.repositories
 
 import android.util.Log
 import com.example.micomposito.domain.model.Post
+import com.example.micomposito.data.modelo.toModel
+import com.example.micomposito.data.modelo.toModelData
+
 import com.example.primeraapp.data.commons.DataConstantes
 import com.example.primeraapp.data.commons.ErrorHandler
 import com.example.primeraapp.data.commons.NetworkResult
@@ -18,7 +21,9 @@ class JsonPlaceHolderRepository @Inject constructor(
     suspend fun getPosts(): Result<List<Post>> {
         return try {
             val i = 0
-            Result.success(jsonApi.nombreBonitoParaQSeVeaBienLoQueSeHace())
+
+
+            Result.success(jsonApi.nombreBonitoParaQSeVeaBienLoQueSeHace().map{ post -> post.toModel()})
             //NetworkResult.Success(response)
         } catch (e: HttpException) {
             Log.e(DataConstantes.TAG_EVENTS_REPOSITORY, String.format(DataConstantes.LOG_HTTP_ERROR, e.code(), e.message()))
@@ -34,7 +39,7 @@ class JsonPlaceHolderRepository @Inject constructor(
             val i = 0
             var response = jsonApi.nombreBonitoParaQSeVeaBienLoQueSeHaceConResponseParaControlarMejorlaRespuesta()
 
-            return  Result.success(response.body()!!)
+            return  Result.success(response.body()!!.map{post -> post.toModel()})
 
             //NetworkResult.Success(response)
         } catch (e: HttpException) {
