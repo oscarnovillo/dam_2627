@@ -1,11 +1,18 @@
 services:
   spring-app:
     image: onovillo/springcosas
-    container_name: spring-app
+    container_name: spr
     ports:
       - "8080:8080"
       - "5005:5005"
     environment:
+      MAIL_SERVER: mailhog
       SPRING_PROFILES_ACTIVE: dev
       JAVA_TOOL_OPTIONS: "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
     restart: unless-stopped
+
+  mailhog:
+    image: mailhog/mailhog
+    container_name: mailhog
+    ports:
+      - "8025:8025"

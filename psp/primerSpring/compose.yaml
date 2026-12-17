@@ -1,11 +1,18 @@
 services:
   spring-app:
     build: .
-    container_name: spring-app
+    container_name: spr
     ports:
       - "8080:8080"
       - "5005:5005"
     environment:
+      MAIL_SERVER: mailhog2
       SPRING_PROFILES_ACTIVE: dev
       JAVA_TOOL_OPTIONS: "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
     restart: unless-stopped
+
+  mailhog2:
+    image: mailhog/mailhog
+    container_name: mailhog2
+    ports:
+      - "8026:8025"
