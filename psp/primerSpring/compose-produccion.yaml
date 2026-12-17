@@ -6,13 +6,13 @@ services:
       - "8080:8080"
       - "5005:5005"
     environment:
-      MAIL_SERVER: mailhog
+      MAIL_SERVER: mailhog2
       SPRING_PROFILES_ACTIVE: dev
       JAVA_TOOL_OPTIONS: "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
     restart: unless-stopped
 
   mailhog:
     image: mailhog/mailhog
-    container_name: mailhog
+    container_name: mailhog2
     ports:
-      - "8025:8025"
+      - "8026:8025"
