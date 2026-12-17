@@ -11,7 +11,7 @@ services:
       JAVA_TOOL_OPTIONS: "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
     restart: unless-stopped
 
-  mailhog:
+  mailhog2:
     image: mailhog/mailhog
     container_name: mailhog2
     ports:
